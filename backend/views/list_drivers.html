@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Drivers - MonashDeliverEase</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <%- include('./partials/header'); %>
+
+    <div class="container mt-4">
+        <h1>List of Drivers</h1>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>License</th>
+                    <th>Status</th>
+                    <th>Created At</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="driversTableBody">
+                <% for (let i=0; i<records.length; i++){ %>
+                    <tr>
+                        <td><%= records[i].driver_id %></td>
+                        <td><%= records[i].driver_name %></td>
+                        <td><%= records[i].driver_department %></td>
+                        <td><%= records[i].driver_license %></td>
+                        <td><%= records[i].driver_isActive ? 'Active' : 'Inactive' %></td>
+                        <td><%= records[i].driver_createdAt.toLocaleString() %></td>
+                        <td>
+                            <form action="/32196741/vansh/drivers/delete" method="POST" style="display:inline;">
+                                <input type="hidden" name="driver_id" value="<%= records[i].driver_id %>">
+                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this driver?')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <%- include('./partials/footer'); %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

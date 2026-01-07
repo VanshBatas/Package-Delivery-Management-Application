@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Drivers by Department</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <%- include('./partials/header'); %>
+
+    <div class="container mt-4">
+        <h2>Drivers by Department</h2>
+        
+        <form action="/32196741/vansh/drivers/by-department" method="GET" class="mb-4">
+            <div class="form-group">
+                <label for="department">Select Department:</label>
+                <select class="form-control" id="department" name="department" required>
+                    <option value="">Choose a department</option>
+                    <option value="Food">Food</option>
+                    <option value="Furniture">Furniture</option>
+                    <option value="Electronic">Electronic</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">View Drivers</button>
+        </form>
+    
+        <% if (selectedDepartment) { %>
+            <h3>Drivers in <%= selectedDepartment %> Department</h3>
+            <% if (drivers.length > 0) { %>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>License</th>
+                            <th>Status</th>
+                            <th>Created At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% drivers.forEach(function(driver) { %>
+                            <tr>
+                                <td><%= driver.driver_id %></td>
+                                <td><%= driver.driver_name %></td>
+                                <td><%= driver.driver_license %></td>
+                                <td><%= driver.driver_isActive ? 'Active' : 'Inactive' %></td>
+                                <td><%= new Date(driver.driver_createdAt).toLocaleString() %></td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            <% } else { %>
+                <p>No drivers found in this department.</p>
+            <% } %>
+        <% } %>
+    </div>
+
+    <%- include('./partials/footer'); %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

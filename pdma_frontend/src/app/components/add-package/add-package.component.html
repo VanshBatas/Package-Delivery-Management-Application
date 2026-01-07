@@ -1,0 +1,37 @@
+<form (ngSubmit)="onSubmit()">
+  <div>
+    <label for="title">Title:</label>
+    <input type="text" id="title" [(ngModel)]="package.package_title" name="package_title" required>
+  </div>
+  <div>
+    <label for="weight">Weight (kg):</label>
+    <input type="number" id="weight" [(ngModel)]="package.package_weight" name="package_weight" required>
+  </div>
+  <div>
+    <label for="destination">Destination:</label>
+    <input type="text" id="destination" [(ngModel)]="package.package_destination" name="package_destination" required>
+  </div>
+  <div>
+    <label for="description">Description:</label>
+    <textarea id="description" [(ngModel)]="package.description" name="description"></textarea>
+  </div>
+  <div class="form-group">
+    <label for="driver_id">Allocate to Driver:</label>
+    <select class="form-control" id="driver_id" [(ngModel)]="package.driver" name="driver_id">
+      <option value="">Select a driver ({{ drivers.length }} available)</option>
+      <ng-container *ngIf="drivers.length > 0; else noDrivers">
+        <option *ngFor="let driver of drivers; let i = index" [value]="driver._id">
+          {{ i + 1 }}. {{ driver.driver_name }} ({{ driver.driver_id }})
+        </option>
+      </ng-container>
+      <ng-template #noDrivers>
+        <option disabled>No drivers available</option>
+      </ng-template>
+    </select>
+  </div>
+  <div>
+    <label for="isAllocated">Is Allocated:</label>
+    <input type="checkbox" id="isAllocated" [(ngModel)]="package.isAllocated" name="isAllocated">
+  </div>
+  <button type="submit">Add Package</button>
+</form>

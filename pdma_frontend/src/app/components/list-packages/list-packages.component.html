@@ -1,0 +1,43 @@
+<h2 class="mb-4">Packages List</h2>
+
+<div class="mb-3">
+  <label for="languageSelect" class="form-label">Select Translation Language:</label>
+  <select id="languageSelect" class="form-select" [(ngModel)]="selectedLanguage">
+    <option *ngFor="let lang of languages" [value]="lang.code">{{ lang.name }}</option>
+  </select>
+</div>
+
+<table class="table table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Title</th>
+      <th>Weight</th>
+      <th>Destination</th>
+      <th>Description</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let package of packages">
+      <td>{{ package.package_id }}</td>
+      <td>{{ package.package_title }}</td>
+      <td>{{ package.package_weight | weightInGrams }}</td>
+      <td>{{ package.package_destination }}</td>
+      <td>
+        {{ package.description }}
+        <br>
+        <small *ngIf="package.translatedDescription" class="text-muted">
+          Translated: {{ package.translatedDescription }}
+        </small>
+      </td>
+      <td>
+        <button (click)="updatePackage(package._id)" class="btn btn-primary btn-sm me-2">Update</button>
+        <button (click)="deletePackage(package._id)" class="btn btn-danger btn-sm me-2">Delete</button>
+        <button (click)="translateDescription(package._id, package.description)" class="btn btn-info btn-sm">
+          Translate
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,23 @@
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Department</th>
+      <th>License</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let driver of drivers">
+      <td>{{ driver.driver_id }}</td>
+      <td>{{ driver.driver_name }}</td>
+      <td>{{ driver.driver_department }}</td>
+      <td>{{ driver.driver_license }}</td>
+      <td>
+        <button (click)="deleteDriver(driver.driver_id)">Delete</button>
+        <button [routerLink]="['/update-driver', driver._id]">Update</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

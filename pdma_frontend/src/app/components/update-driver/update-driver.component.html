@@ -1,0 +1,23 @@
+<form (ngSubmit)="onSubmit()">
+  <div>
+    <label for="name">Name:</label>
+    <input type="text" id="name" [(ngModel)]="driver.driver_name" name="driver_name" required>
+  </div>
+  <div>
+    <label for="department">Department:</label>
+    <select id="department" [(ngModel)]="driver.driver_department" name="driver_department" required>
+      <option value="Food">Food</option>
+      <option value="Furniture">Furniture</option>
+      <option value="Electronic">Electronic</option>
+    </select>
+  </div>
+  <div>
+    <label for="license">License:</label>
+    <input type="text" id="license" [(ngModel)]="driver.driver_license" name="driver_license" required>
+  </div>
+  <div>
+    <label for="isActive">Is Active:</label>
+    <input type="checkbox" id="isActive" [(ngModel)]="driver.driver_isActive" name="driver_isActive">
+  </div>
+  <button type="submit">Update Driver</button>
+</form>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Driver - MonashDeliverEase</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <%- include('./partials/header'); %>
+
+    <div class="container mt-4">
+        <h1>Add New Driver</h1>
+        <form action="/32196741/vansh/drivers/add" method="POST">
+            <div class="form-group">
+                <label for="driver_name">Driver Name:</label>
+                <input type="text" class="form-control" id="driver_name" name="driver_name" required minlength="3" maxlength="20">
+            </div>
+            <div class="form-group">
+                <label for="driver_department">Department:</label>
+                <select class="form-control" id="driver_department" name="driver_department" required>
+                    <option value="Food">Food</option>
+                    <option value="Furniture">Furniture</option>
+                    <option value="Electronic">Electronic</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="driver_license">Driver License:</label>
+                <input type="text" class="form-control" id="driver_license" name="driver_license" required pattern="[A-Za-z0-9]{5}" title="5 alphanumeric characters">
+            </div>
+            <div class="form-group">
+                <label for="driver_isActive">Is Active?</label>
+                <div class="custom-control custom-switch">
+                    <input type="checkbox" class="custom-control-input" id="driver_isActive" name="driver_isActive">
+                    <label class="custom-control-label" for="driver_isActive"></label>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Driver</button>
+        </form>
+    </div>
+
+    <%- include('./partials/footer'); %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
